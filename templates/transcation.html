@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transaction History</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #2e86de;
+      color: white;
+    }
+
+    .deposit {
+      color: green;
+      font-weight: bold;
+    }
+
+    .withdraw {
+      color: red;
+      font-weight: bold;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+    }
+    .deposit{
+      color: green;
+      font-weight: bold;
+
+    }
+    .withdraw{
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Transaction History</h2>
+
+  <table>
+    <tr>
+      <th>Date</th>
+      <th>Type</th>
+       <th>Amount</th>      
+
+    </tr>
+  
+
+  {% if slips %}
+    {% for i in slips %}
+
+     <tr>
+      <td>{{ i.created_at|date:" d M Y h:i A" }}</td> 
+      <td class=" {% if i.type == 'deposit' %} deposit {% else %} withdraw {% endif %}  ">{{i.type|title}}</td>
+      <td class=" {% if i.type == 'deposit' %} deposit {% else %} withdraw {% endif %}"> 
+                  {% if i.type == 'deposit' %} + {% else %} - {% endif %} {{i.amount}}</td>
+     </tr>
+   {% endfor %}  
+
+  {% else %}
+
+ <tr>
+  <td colspan="3">No Transaction Yet</td>
+ </tr>
+  {% endif %}
+</table>
+</body>
+</html>
